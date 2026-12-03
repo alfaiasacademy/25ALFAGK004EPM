@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALFA IAS ACADEMY - Self-Evaluation Test</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+            --success-color: #2f855a;
+            --error-color: #c53030;
+        }
+
+        /* Copy Protection CSS */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        header h2 {
+            margin: 5px 0;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #e2e8f0;
+        }
+
+        header h3 {
+            margin: 10px 0 0 0;
+            font-size: 1rem;
+            color: #cbd5e0;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .quiz-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .question-header {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: #fff;
+        }
+
+        .option-label:hover {
+            border-color: var(--secondary-color);
+            background-color: #ebf8ff;
+        }
+
+        .option-label input[type="radio"] {
+            margin-top: 3px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .answer-box {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #edf2f7;
+            border-left: 5px solid var(--secondary-color);
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .answer-box .ans-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .answer-box .ans-text {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: var(--success-color);
+        }
+
+        .navigation-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .btn:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .progress-info {
+            font-size: 0.95rem;
+            color: #718096;
+            font-weight: 600;
+        }
+
+        .jump-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .jump-container select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #edf2f7;
+            color: #718096;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            header h2 { font-size: 1rem; }
+            header h3 { font-size: 0.85rem; }
+            .container { padding: 0 10px; margin: 15px auto; }
+            .quiz-card { padding: 15px; }
+            .btn { padding: 10px 16px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body oncopy="return false" oncut="return false" onpaste="return false" oncontextmenu="return false">
+
+    <header>
+        <h1>ALFA IAS ACADEMY</h1>
+        <h2>Multiple Choice Questions Self-Evaluation Test</h2>
+        <h3>General Knowledge [Code-25ALFAGK004E QUIZ]</h3>
+    </header>
+
+    <div class="container">
+        <div class="quiz-card">
+            <div class="question-header" id="question-text">
+                Loading Question...
+            </div>
+
+            <div class="options-container" id="options-container">
+                <!-- Options rendered here -->
+            </div>
+
+            <div class="answer-box" id="answer-box">
+                <div class="ans-title">Correct Answer:</div>
+                <div class="ans-text" id="answer-text"></div>
+            </div>
+
+            <div class="navigation-panel">
+                <button class="btn" id="prev-btn" onclick="prevQuestion()">Previous</button>
+                <div class="progress-info" id="progress-info">Q 1 of 100</div>
+                <button class="btn" id="next-btn" onclick="nextQuestion()">Next</button>
+            </div>
+
+            <div class="jump-container">
+                <label for="jump-select">Go to Question: </label>
+                <select id="jump-select" onchange="jumpToQuestion(this.value)">
+                    <!-- Generated dynamically -->
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; ALFA IAS ACADEMY - All Rights Reserved.
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                q: "1. Match List I with List II and select correct answer using the code given below the lists-\nList I (Magnet)\nA. Artificial magnet\nB. Permanent magnet\nC. Temporary magnet\nD. Earth as a magnet\nList II (Property)\n1. Long lived\n2. Lasts for infinitely long period\n3. Short lived\n4. Induced magnet",
+                options: ["(A) 3 1 4 2", "(B) 3 4 1 2", "(C) 2 1 4 3", "(D) 2 4 1 3"],
+                ans: "(A) 3 1 4 2"
+            },
+            {
+                q: "2. A body weighs 5 kg on equator. At the poles, it is likely to weigh__",
+                options: ["(A) 5 kg", "(B) less than 5 kg but not zero", "(C) 0 kg", "(D) more than 5 kg"],
+                ans: "(D) more than 5 kg"
+            },
+            {
+                q: "3. The polarity of an unmarked horse shoe magnet can be determined by using__",
+                options: ["(A) a charged glass rod", "(B) a magnetic compass", "(C) an electroscope", "(D) another unmarked bar magnet"],
+                ans: "(B) a magnetic compass"
+            },
+            {
+                q: "4. A staircase has 5 steps each 10 cm high and 10 cm wide. What is the minimum horizontal velocity to be given to the ball so that it hits directly the lowest plane from the top of the staircase ? (g = 10 ms2)",
+                options: ["(A) 2 ms-1", "(B) 1 ms-1", "(C) v2 ms-1", "(D) ½ ms-1"],
+                ans: "(B) 1 ms-1"
+            },
+            {
+                q: "5. Consider the following statements:\n1. If a piece of bar magnet is broken into two equally long pieces, the pieces will not lose the magnetic properties.\n2. Magnetic properties of a substance lie in the atomic level.\nWhich of the above statements are correct ?",
+                options: ["(A) 1 only", "(B) 2 only", "(C) Both 1 and 2", "(D) Neither 1 nor 2"],
+                ans: "(C) Both 1 and 2"
+            },
+            {
+                q: "6. Which one among the following transitions is associated with the largest change in energy in hydrogen atom ?",
+                options: ["(A) n = 5 to n = 3", "(B) n = 2 to n = 1", "(C) n = 3 to n = 2", "(D) n = 4 to n = 2"],
+                ans: "(B) n = 2 to n = 1"
+            },
+            {
+                q: "7. Match List I with List II and select the correct answer using the code given below the Lists :\nList I (Compound)\nA. Cellulose nitrate\nB. Potassium sulphate\nC. Potassium salt of fatty acids\nD. Calcium oxide\nList II (Use)\n1. Soft soap\n2. Gun powder\n3. Fertiliser\n4. Glass",
+                options: ["(A) 2 3 1 4", "(B) 2 1 3 4", "(C) 4 1 3 2", "(D) 4 3 1 4"],
+                ans: "(A) 2 3 1 4"
+            },
+            {
+                q: "8. Which one among the following does not have an allotrope ?",
+                options: ["(A) Oxygen", "(B) Sulphur", "(C) Nitrogen", "(D) Carbon"],
+                ans: "(C) Nitrogen"
+            },
+            {
+                q: "9. Match List I with List II and select the correct answer using the code given below the lists :\nList I (Scientist)\nA. Goldstein\nB. Chadwick\nC. J J Thomson\nD. John Palton\nList II (Discovery)\n1. Atomic theory\n2. Proton\n3. Neutron\n4. Electron",
+                options: ["(A) 2 3 4 1", "(B) 2 4 3 1", "(C) 1 4 3 2", "(D) 1 3 4 2"],
+                ans: "(A) 2 3 4 1"
+            },
+            {
+                q: "10. Telescopes are placed in space to view distant galaxies primarily to",
+                options: ["(A) get closer to the observed objects", "(B) avoid the absorption of light or their radiations in the atmosphere of the earth.", "(C) avoid light pollution from the earth’s populated areas", "(D) avoid steering the telescope against the earth’s motion."],
+                ans: "(D) avoid steering the telescope against the earth’s motion."
+            },
+            {
+                q: "11. SONAR is mostly used by",
+                options: ["(A) Doctors", "(B) Engineers", "(C) Astronauts", "(D) Navigators"],
+                ans: "(D) Navigators"
+            },
+            {
+                q: "12. A bucket full of water is kept in a room and it cools from 75°C to 70°C in time T1 minutes, from 70°C to 65°C in time T2 minutes, and from 65°C to 60°C in T3 minutes. Then __",
+                options: ["(A) T1 = T2 = T3", "(B) T1 < T2 < T3", "(C) T1 > T2 > T3", "(D) T1 < T3 < T2"],
+                ans: "(B) T1 < T2 < T3"
+            },
+            {
+                q: "13. For a simple pendulum, the graph between T2 and L (where T is the time period and L is the length) is __",
+                options: ["(A) straight line passing through origin", "(B) parabolic", "(C) circle", "(D) None of the above"],
+                ans: "(A) straight line passing through origin"
+            },
+            {
+                q: "14. When an electrical safety fuse is rated (marked) as 16 A, it means it __",
+                options: ["(A) will not work if current is less than 16 A", "(B) has a resistance of 160 C", "(C) will work if the temperature is more than 160 C", "(D) will be blown (break) if current exceeds 16 A."],
+                ans: "(D) will be blown (break) if current exceeds 16 A."
+            },
+            {
+                q: "15. Yellow colour light is used as fog light because yellow colour __",
+                options: ["(A) light is most scattered by fog.", "(B) has the longest wavelength among all colours.", "(C) has the longest wavelength among all colours except red and orange but the red colour is already used for brake light and stop light whereas orange colour is avoided due to its similarity with red.", "(D) has the shortest wavelength among all colours not already reserved for other purpose."],
+                ans: "(D) has the shortest wavelength among all colours not already reserved for other purpose."
+            },
+            {
+                q: "16. A hot object loses heat to its surroundings in the form of heat radiation. The rate of loss of heat depends on the __",
+                options: ["(A) temperature of the object", "(B) temperature of the surroundings", "(C) temperature difference between the object and its surroundings", "(D) average temperature of the object and its surroundings"],
+                ans: "(D) average temperature of the object and its surroundings"
+            },
+            {
+                q: "17. The mirror used for the headlight of a car is",
+                options: ["(A) spherical concave", "(B) plane", "(C) cylindrical", "(D) parabolic concave"],
+                ans: "(D) parabolic concave"
+            },
+            {
+                q: "18. An iron ball and a wooden ball of the same radius are released from a height ‘H’ in vacuum. The time taken to reach the ground will be __",
+                options: ["(A) more for the iron ball", "(B) more for the wooden ball", "(C) equal for both", "(D) in the ratio of their weights"],
+                ans: "(C) equal for both"
+            },
+            {
+                q: "19. Which one among the following waterborne disease is not caused by a bacteria ?",
+                options: ["(A) Cholera", "(B) Typhoid", "(C) Bacillary dysentery", "(D) Hepatitis A"],
+                ans: "(D) Hepatitis A"
+            },
+            {
+                q: "20. The process of conventional earlobe piercing does not lead to bleeding. This is because the __",
+                options: ["(A) heart doest not supply blood to earlobes", "(B) cartilage found in earlobe has lesser blood supply unlike other body parts", "(C) earlobes consist of dead non dividing tissue", "(D) needle used for ear piercing is sterilised"],
+                ans: "(B) cartilage found in earlobe has lesser blood supply unlike other body parts"
+            },
+            {
+                q: "21. Which one of the following statements is not correct about the Mughal paintings ?",
+                options: ["(A) The Mughal school of painting represents one of the most significant phases of Indian art.", "(B) Akbar patronized both Persian and Indian painters.", "(C) The Mughal school of painting was always under foreign influence.", "(D) Jahangir had also taken much interest to promote the Mughal painting."],
+                ans: "(C) The Mughal school of painting was always under foreign influence."
+            },
+            {
+                q: "22. Which of the following pairs is not correctly matched ?",
+                options: ["(A) Babur : Zahirruddin Muhammad", "(B) Humayun : Naziruddin Muhammad", "(C) Akbar : Jalaluddin Muhammad", "(D) Jahangir : Muhiuddin Muhammad"],
+                ans: "(D) Jahangir : Muhiuddin Muhammad"
+            },
+            {
+                q: "23. What was ‘Paga’ in the Maratha administration ?",
+                options: ["(A) Independent soldiers", "(B) State dependent soldiers", "(C) Professional soldiers", "(D) Soldiers of other country"],
+                ans: "(B) State dependent soldiers"
+            },
+            {
+                q: "24. Which one of the following Harappan sites provides the evidence of the fire-alters ?",
+                options: ["(A) Alamgirpur", "(B) Banavali", "(C) Kalibangan", "(D) Kunal"],
+                ans: "(C) Kalibangan"
+            },
+            {
+                q: "25. Which of the following Harappan city sites had bipartite division – high citadel and lower town ?\n1. Harappa\n2. Mohenjodaro\n3. Kalibangan\n4. Surkotada\nSelect the correct answer from the code given below __",
+                options: ["(A) 1 only", "(B) 1 and 2", "(C) 1, 2 and 3", "(D) 1, 2, 3 and 4"],
+                ans: "(C) 1, 2 and 3"
+            },
+            {
+                q: "26. Which one of the following wives of Shivaji became sati ?",
+                options: ["(A) Putalibai", "(B) Sakawarbai", "(C) Soyrabai", "(D) None of the above"],
+                ans: "(A) Putalibai"
+            },
+            {
+                q: "27. Which one of the following statements is not correct about Shivaji ?",
+                options: ["(A) He was simple and religious in his personal life", "(B) He did not force any Muslim to embrace Hinduism", "(C) He forced prisoners of war to become slave", "(D) He organized Marathas against Mughal empire"],
+                ans: "(C) He forced prisoners of war to become slave"
+            },
+            {
+                q: "28. Who among the following priests, led the confederacy of the ten kings against Sudasa ?",
+                options: ["(A) Visvamitra", "(B) Vasishta", "(C) Bharadwaja", "(D) Gritsamada"],
+                ans: "(A) Visvamitra"
+            },
+            {
+                q: "29. Match List I with List II.\nList – I\n(a) Rigveda\n(b) Yajurveda\n(c) Samaveda\n(d) Atharvaveda\nList – II\n1. Gopatha Brahmana\n2. Satapatha Brahmana\n3. Aitareya Brahmana\n4. Tandya Brahmana",
+                options: ["(A) 2 4 3 1", "(B) 3 2 4 1", "(C) 4 3 1 2", "(D) 1 3 2 4"],
+                ans: "(B) 3 2 4 1"
+            },
+            {
+                q: "30. Which one of the following statements about the Indus Civilization is correct ?",
+                options: ["(A) The subjects of the Indus Valley Civilization had no trade relations with countries outside India.", "(B) The subjects of the Indus Valley Civilization did not worship Gods and Goddesses", "(C) The Indus Valley people know how to construct carts", "(D) The Indus Valley people were not familiar with cotton."],
+                ans: "(C) The Indus Valley people know how to construct carts"
+            },
+            {
+                q: "31. Which of the Vedic Gods is described as supervising the moral order ?",
+                options: ["(A) Indra", "(B) Varuna", "(C) Rudra", "(D) Vishnu"],
+                ans: "(B) Varuna"
+            },
+            {
+                q: "32. What was main contribution of Jainism to Indian Philosophy ?",
+                options: ["(A) The doctrine of rebirth", "(B) The doctrine of Syavada", "(C) The doctrine of immortality of soul", "(D) The doctrine of Brahma is nirguna"],
+                ans: "(B) The doctrine of Syavada"
+            },
+            {
+                q: "33. Arrange in a chronological sequence the following varsavasas of Gautam Buddha during the first decade of his enlightenment __\n1. Kausambi\n2. Rajagriha\n3. Risipattana\n4. Vaisali",
+                options: ["(A) 2, 1, 3, 4", "(B) 3, 4, 2, 1", "(C) 4, 3, 1, 2", "(D) 3, 2, 4, 1"],
+                ans: "(D) 3, 2, 4, 1"
+            },
+            {
+                q: "34. Match List I with List II.\nList I (Jain Tirthankara)\n(a) Ajith Nath\n(b) Vimal Nath\n(c) Shanti Nath\n(d) Parshava Nath\nList II (Birth Place)\n1. Kashi\n2. Hastinapur\n3. Kampilya\n4. Ayodhya",
+                options: ["(A) 1 2 3 4", "(B) 2 3 4 1", "(C) 3 4 1 2", "(D) 4 3 2 1"],
+                ans: "(D) 4 3 2 1"
+            },
+            {
+                q: "35. The Jain Tirthankara, Mahavira has been mentioned in the early Buddhist Literature as __",
+                options: ["(A) Nigantha Nataputta", "(B) Vardhamana", "(C) Vesaliya", "(D) Videhaputta"],
+                ans: "(A) Nigantha Nataputta"
+            },
+            {
+                q: "36. Which of the following inscriptions proves Chandragupta Maurya’s conquest of Saurashtra ?",
+                options: ["(A) Ashoka’s rock edict of Shahbajgarhi", "(B) Ashoka’s rock edict of Mansehra", "(C) Seventh pillar edict of Ashoka", "(D) Junagarh rock edict of Rudradaman"],
+                ans: "(D) Junagarh rock edict of Rudradaman"
+            },
+            {
+                q: "37. The Syrian ambassador who visited the court of Bindusara was __",
+                options: ["(A) Dionysus", "(B) Daimachus", "(C) Hegesander", "(D) Athenaus"],
+                ans: "(B) Daimachus"
+            },
+            {
+                q: "38. Match List I with List II\nList I (Ashoka’s contemporary rulers)\n(a) Antiyoka\n(b) Antikini\n(c) Maka\n(d) Turamaya\nList II (Countries where they ruled)\n1. Cyrene\n2. Egypt\n3. Macedonia\n4. Syria",
+                options: ["(A) 1 4 2 3", "(B) 2 1 3 4", "(C) 3 2 4 1", "(D) 4 3 1 2"],
+                ans: "(D) 4 3 1 2"
+            },
+            {
+                q: "39. Which of the following is not a text of Buddhism ?",
+                options: ["(A) Jatakas", "(B) Acharangasutra", "(C) Dighnikaya", "(D) Sumangalavilasini"],
+                ans: "(B) Acharangasutra"
+            },
+            {
+                q: "40. Who among the following has been a Lady Tirthankara in the Svetambara tradition ?",
+                options: ["(A) Sumatinatha", "(B) Santinatha", "(C) Mallinatha", "(D) Kunthunatha"],
+                ans: "(C) Mallinatha"
+            },
+            {
+                q: "41. A tank has two inlets and one outlet. Inlet A can fill the tank in 4 hours, inlet B in 6 hours, and outlet C can empty it in 8 hours. How long will it take to fill the tank if all three are open together ?",
+                options: ["(A) 2 hours", "(B) 3 hours", "(C) 4 hours", "(D) 5 hours"],
+                ans: "(B) 3 hours"
+            },
+            {
+                q: "42. A tank is filled by two pipes in 8 hours and 12 hours, respectively. How long will it take to fill the tank if both pipes are opened together ?",
+                options: ["(A) 4.8 hours", "(B) 5.6 hours", "(C) 6.4 hours", "(D) 7.2 hours"],
+                ans: "(A) 4.8 hours"
+            },
+            {
+                q: "43. If A can complete a work in 10 days and B can complete the same work in 15 days, how many days will they take to complete the work together ?",
+                options: ["(A) 6 days", "(B) 8 days", "(C) 12 days", "(D) 10 days"],
+                ans: "(A) 6 days"
+            },
+            {
+                q: "44. A can do a piece of work in 12 days and B can do the same work in 15 days. If they work together for 4 days, how much of the work is left ?",
+                options: ["(A) 1/5", "(B) 1/4", "(C) 1/3", "(D) 2/5"],
+                ans: "(B) 1/4"
+            },
+            {
+                q: "45. The radii of two cylinders are in the ratio of 2 : 3 and their heights are in the ratio of 5 : 3. The ratio of their volumes is :",
+                options: ["(A) 4 : 9", "(B) 9 : 4", "(C) 20 : 27", "(D) 27 : 20"],
+                ans: "(C) 20 : 27"
+            },
+            {
+                q: "46. If the volume of a sphere is divided by its surface area, the result is 27 cm. The radius of the sphere is :",
+                options: ["(A) 9 cm", "(B) 36 cm", "(C) 54 cm", "(D) 81 cm"],
+                ans: "(D) 81 cm"
+            },
+            {
+                q: "47. A hemisphere of lead of radius 6 cm is cast into a right circular cone of height 75 cm. The radius of the base of the cone :",
+                options: ["(A) 1.4 cm", "(B) 2 cm", "(C) 2.4 cm", "(D) 4.2 cm"],
+                ans: "(C) 2.4 cm"
+            },
+            {
+                q: "48. In a 200 meter race, A beats B by 35 minutes and 7 seconds. A’s time over the course is :",
+                options: ["(A) 40 sec", "(B) 33 sec", "(C) 47 sec", "(D) 44 sec"],
+                ans: "(B) 33 sec"
+            },
+            {
+                q: "49. On 6th March 2005 is Monday. What was the day of the week on 6th March 2004 ?",
+                options: ["(A) Sunday", "(B) Saturday", "(C) Tuesday", "(D) Thursday"],
+                ans: "(B) Saturday"
+            },
+            {
+                q: "50. How many times do the hands of a clock coincide in a day ?",
+                options: ["(A) 20", "(B) 21", "(C) 22", "(D) 24"],
+                ans: "(C) 22"
+            },
+            {
+                q: "51. The Fundamental Duties were added to the Constitution by which amendment ?",
+                options: ["(A) 42nd Amendment", "(B) 44th Amendment", "(C) 52nd Amendment", "(D) 61st Amendment"],
+                ans: "(A) 42nd Amendment"
+            },
+            {
+                q: "52. The President of India is elected by an electoral college consisting of",
+                options: ["(A) Members of Lok Sabha only", "(B) Members of Rajya Sabha only", "(C) Elected members of both Houses of Parliament and elected members of Legislative Assemblies of States", "(D) Members of the Cabinet"],
+                ans: "(C) Elected members of both Houses of Parliament and elected members of Legislative Assemblies of States"
+            },
+            {
+                q: "53. Which of the following is NOT a feature of the Indian Constitution ?",
+                options: ["(A) Federalism", "(B) Parliamentary System", "(C) Presidential System", "(D) Single Citizenship"],
+                ans: "(C) Presidential System"
+            },
+            {
+                q: "54. The basic structure doctrine was laid down in Constitution of India through which landmark case ?",
+                options: ["(A) Golaknath v. State of Punjab", "(B) Menaka Gandhi v. Union of India", "(C) Kesavananda Bharati v. State of Kerala", "(D) Minerva Mills v. Union of India"],
+                ans: "(C) Kesavananda Bharati v. State of Kerala"
+            },
+            {
+                q: "55. Which schedule of the Indian Constitution contains the list of States and Union territories ?",
+                options: ["(A) First Schedule", "(B) Second Schedule", "(C) Third Schedule", "(D) Fourth Schedule"],
+                ans: "(A) First Schedule"
+            },
+            {
+                q: "56. Which article empowers the President to declare a state of emergency ?",
+                options: ["(A) Article 356", "(B) Article 352", "(C) Article 358", "(D) Article 360"],
+                ans: "(B) Article 352"
+            },
+            {
+                q: "57. The right to equality is provided under which articles of the Constitution ?",
+                options: ["(A) Articles 14-18", "(B) Articles 19-22", "(C) Articles 23-24", "(D) Articles 25-28"],
+                ans: "(A) Articles 14-18"
+            },
+            {
+                q: "58. Who has the power to dissolve the Rajya Sabha ?",
+                options: ["(A) The Prime Minister", "(B) The President", "(C) The Vice President", "(D) The Speaker"],
+                ans: "(B) The President"
+            },
+            {
+                q: "59. The Preamble of the Indian Constitution declares India to be a :",
+                options: ["(A) Sovereign Republic", "(B) Democratic Republic", "(C) Secular State", "(D) All of the above"],
+                ans: "(D) All of the above"
+            },
+            {
+                q: "60. The first amendment to the Indian Constitution was made in which year ?",
+                options: ["(A) 1951", "(B) 1952", "(C) 1953", "(D) 1954"],
+                ans: "(A) 1951"
+            },
+            {
+                q: "61. Rs.800 amounts to Rs.920 in 3 years at simple interest. If the interest rate is increased by 3%, it would amount to __",
+                options: ["(A) Rs.1092", "(B) Rs.992", "(C) Rs.1882", "(D) Rs.1182"],
+                ans: "(B) Rs.992"
+            },
+            {
+                q: "62. A table is sold for Rs.414 at a profit of 15%. How much did it cost ?",
+                options: ["(A) Rs.400", "(B) Rs.314", "(C) Rs.326", "(D) Rs.360"],
+                ans: "(D) Rs.360"
+            },
+            {
+                q: "63. Match the cultural centres in India with their zonal headquarters.\n(Zone)\n(a) Southern Zone\n(b) Northern Zone\n(c) Eastern Zone\n(d) Western Zone\n(Head-quarters)\n(1) Patiala\n(2) Udaipur\n(3) Thanjavur\n(4) Kolkotta",
+                options: ["(A) 4 3 1 2", "(B) 2 4 1 3", "(C) 3 1 4 2", "(D) 1 2 3 4"],
+                ans: "(C) 3 1 4 2"
+            },
+            {
+                q: "64. If Orange is called Butter, Butter is called Soap, Soap is called Ink, Ink is called Honey, Honey is called Orange, which of the following is used for Cloths ?",
+                options: ["(A) Orange", "(B) Honey", "(C) Butter", "(D) Ink"],
+                ans: "(D) Ink"
+            },
+            {
+                q: "65. The next term of the sequence 2, 5, 10, 17, 28, …….",
+                options: ["(A) 40", "(B) 41", "(C) 42", "(D) 43"],
+                ans: "(B) 41"
+            },
+            {
+                q: "66. Find the sum of first 20 multiples of 15.",
+                options: ["(A) 3150", "(B) 3050", "(C) 2750", "(D) 2950"],
+                ans: "(A) 3150"
+            },
+            {
+                q: "67. The sum of the interior angles of a Hexagon is __",
+                options: ["(A) 360°", "(B) 240°", "(C) 720°", "(D) 180°"],
+                ans: "(C) 720°"
+            },
+            {
+                q: "68. In 2014, the age of Arjun’s father was two times of Arjun’s age. In 2002, the father’s age was three times as old as Arjun’s age. In 1999, the product of their ages is __",
+                options: ["(A) 297", "(B) 192", "(C) 324", "(D) 412"],
+                ans: "(A) 297"
+            },
+            {
+                q: "69. Find the volume of a solid cylinder whose radius is 14 cm and height 30 cm.",
+                options: ["(A) 18380 cm3", "(B) 18480 cm3", "(C) 18580 cm3", "(D) 18680 cm3"],
+                ans: "(B) 18480 cm3"
+            },
+            {
+                q: "70. If ab = 169, then (a – 1)b+1 =",
+                options: ["(A) 1278", "(B) 1728", "(C) 1827", "(D) 2781"],
+                ans: "(B) 1728"
+            },
+            {
+                q: "71. A and B can do a work in 8 days, B and C in 12 days, C and A in 24 days. If A, B and C work together, in how many days will they complete the work ?",
+                options: ["(A) 6", "(B) 7", "(C) 8", "(D) 4"],
+                ans: "(C) 8"
+            },
+            {
+                q: "72. The cube root (sub-triplicate) ratio of 8 : 27 is",
+                options: ["(A) 27 : 8", "(B) 24 : 81", "(C) 2 : 3", "(D) None of these"],
+                ans: "(C) 2 : 3"
+            },
+            {
+                q: "73. An electric train runs at a speed of 68 km per hour. What is the distance covered by it in meters in 180 seconds ?",
+                options: ["(A) 4700", "(B) 5100", "(C) 5000", "(D) 6000"],
+                ans: "(B) 5100"
+            },
+            {
+                q: "74. A mixture contains alcohol and water in the ratio of 4 : 3. If 7 litres of water is added to the mixture, the ratio of alcohol and water becomes 3 : 4. Then the quantity of alcohol in the mixture is __",
+                options: ["(A) 15 litres", "(B) 13 litres", "(C) 14 litres", "(D) 12 litres"],
+                ans: "(D) 12 litres"
+            },
+            {
+                q: "75. In an examination, 80% of candidates passed in English, 70% in Mathematics while 20% failed in both. If total number of failed candidates is 450, find the total number of candidates attended examination.",
+                options: ["(A) 1800", "(B) 1500", "(C) 1000", "(D) 1200"],
+                ans: "(B) 1500"
+            },
+            {
+                q: "76. The given number 871378519 is divisible by __",
+                options: ["(A) 9", "(B) 11", "(C) 7", "(D) 13"],
+                ans: "(B) 11"
+            },
+            {
+                q: "77. Evaluate : cos2 30° + sin2 30° – tan2 45°",
+                options: ["(A) ½", "(B) ¼", "(C) 0", "(D) 1"],
+                ans: "(C) 0"
+            },
+            {
+                q: "78. The side of an equilateral triangle is 4 cm. Then its altitude is __",
+                options: ["(A) 2√3", "(B) 4√3", "(C) 8√3", "(D) 4"],
+                ans: "(A) 2√3"
+            },
+            {
+                q: "79. The angle of inclination with x – axis of the straight line whose slope is √3 is",
+                options: ["(A) 30°", "(B) 45°", "(C) 90°", "(D) 60°"],
+                ans: "(D) 60°"
+            },
+            {
+                q: "80. The outer and inner radii of a hollow sphere are 12 cm and 10 cm. Find its volume.",
+                options: ["(A) 3050 2/3 cm3", "(B) 3049 2/3 cm3", "(C) 3060 2/3 cm3", "(D) 3059 2/3 cm3"],
+                ans: "(A) 3050 2/3 cm3"
+            },
+            {
+                q: "81. Which is the most mobile factor of production ?",
+                options: ["(A) Land", "(B) Labour", "(C) Capital", "(D) Organisation"],
+                ans: "(C) Capital"
+            },
+            {
+                q: "82. Cottage and small scale industries are desirable in Indian Economy from the point of view of __",
+                options: ["(A) Income generation", "(B) Large scale production", "(C) Low cost technology", "(D) Employment generation"],
+                ans: "(D) Employment generation"
+            },
+            {
+                q: "83. Which one of the following item is entered as credit in the balance of Payment Account ?",
+                options: ["(A) Imports from abroad", "(B) Purchase of assets from abroad", "(C) Sale of assets abroad", "(D) Purchase of gold from abroad"],
+                ans: "(C) Sale of assets abroad"
+            },
+            {
+                q: "84. When there are economies of scale, it means that an increase in production must be accompanied by __",
+                options: ["(A) A reduction in total cost of production", "(B) A reduction in average cost of production", "(C) A reduction in prices of inputs", "(D) An increase in profitability of producers"],
+                ans: "(B) A reduction in average cost of production"
+            },
+            {
+                q: "85. G-77 stands for a group of 77 __",
+                options: ["(A) Capitalist countries", "(B) Socialist countries", "(C) Advanced countries", "(D) Developing countries"],
+                ans: "(D) Developing countries"
+            },
+            {
+                q: "86. Changes in Bank Rate affects __",
+                options: ["(A) The market rate of interest", "(B) Select industries for investments", "(C) Banks giving loans", "(D) The cash reserve ratios"],
+                ans: "(A) The market rate of interest"
+            },
+            {
+                q: "87. Total costs is a combination of __",
+                options: ["(A) Fixed cost and variable cost", "(B) Money cost and real cost", "(C) Economic cost and social cost", "(D) Past cost and future cost"],
+                ans: "(A) Fixed cost and variable cost"
+            },
+            {
+                q: "88. The present strength of the Rajya Sabha is __",
+                options: ["(A) 245", "(B) 250", "(C) 260", "(D) 300"],
+                ans: "(A) 245"
+            },
+            {
+                q: "89. The electoral college for election to the office of the President consists of elected members of the __",
+                options: ["(A) Lok Sabha", "(B) Lok Sabha and the Rajya Sabha", "(C) Lok Sabha, the Rajya Sabha and State Legislative Assemblies", "(D) None of these"],
+                ans: "(C) Lok Sabha, the Rajya Sabha and State Legislative Assemblies"
+            },
+            {
+                q: "90. Under which Article of the Constitution the central government can take pre-emptive action to protect any state against externa aggression and interal disturbances __",
+                options: ["(A) 355", "(B) 356", "(C) 357", "(D) 358"],
+                ans: "(A) 355"
+            },
+            {
+                q: "91. e-DRS (e-Dispute Resolution Scheme) has been launched by __",
+                options: ["(A) Central Board of Secondary Education", "(B) Central Board for Excise and Customs", "(C) Central Board for Direct Taxes", "(D) Central Board of Film Certification"],
+                ans: "(C) Central Board for Direct Taxes"
+            },
+            {
+                q: "92. India’s Gender Budgeting reached 1% of GDP estimates in 2024-2025 with an allocation of more than ___ for development of women and children.",
+                options: ["(A) Rs.1 lakh crore", "(B) Rs.2 lakh crore", "(C) Rs.3 lakh crore", "(D) Rs.4 lakh crore"],
+                ans: "(C) Rs.3 lakh crore"
+            },
+            {
+                q: "93. Jagar Lok Sanskriti Utsav is a festival celebrating the folk culture of which state ?",
+                options: ["(A) Assam", "(B) Uttarakhand", "(C) Kerala", "(D) Odisha"],
+                ans: "(B) Uttarakhand"
+            },
+            {
+                q: "94. Which states have recorded the highest growth in real gross state domestic product (GSDP) in FY24?",
+                options: ["(A) Manipur, Odisha and Jharkhand", "(B) Gujarat, Assam and Punjab", "(C) Madhya Pradesh, Bihar and Haryana", "(D) Telangana, Tamil Nadu and Rajasthan"],
+                ans: "(D) Telangana, Tamil Nadu and Rajasthan"
+            },
+            {
+                q: "95. Which ministry recently won the national award for e-Governance 2024 for Poshan Tracker Initiative ?",
+                options: ["(A) Ministry of Rural Development", "(B) Ministry of Women and Child Development", "(C) Ministry of Health and Family Welfare", "(D) Ministry of Agriculture"],
+                ans: "(B) Ministry of Women and Child Development"
+            },
+            {
+                q: "96. Recently, the Indian Navy signed an agreement with which country’s navy to enhance submarine rescue support cooperation ?",
+                options: ["(A) Australia", "(B) Malaysia", "(C) South Africa", "(D) Indonesia"],
+                ans: "(C) South Africa"
+            },
+            {
+                q: "97. The Armed Forces’ first Joint Commanders’ Conference (JCC) under the theme ‘Sashakt and Surakshit Bharat : Transforming Armed Forces’ was held in September 2024 at which place ?",
+                options: ["(A) Gandhinagar", "(B) Lucknow", "(C) Bhopal", "(D) Patna"],
+                ans: "(B) Lucknow"
+            },
+            {
+                q: "98. SAMRIDH scheme, recently seen in the news, is a flagship programme of which ministry ?",
+                options: ["(A) Ministry of Electronics and Information Technology", "(B) Ministry of New and Renewable Energy", "(C) Ministry of Earth Sciences", "(D) Ministry of Science and Technology"],
+                ans: "(A) Ministry of Electronics and Information Technology"
+            },
+            {
+                q: "99. 2024 “Forum on China-Africa Cooperation (FOCAC)” summit was held at __",
+                options: ["(A) Beijing", "(B) South Africa", "(C) Angola", "(D) Shanghai"],
+                ans: "(A) Beijing"
+            },
+            {
+                q: "100. Galathea Bay, is located in which island of India ?",
+                options: ["(A) Majuli Island", "(B) Great Nicobar Island", "(C) Lakshadweep Island", "(D) Pamban Island"],
+                ans: "(B) Great Nicobar Island"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswers = new Array(questions.length).fill(null);
+
+        function initQuiz() {
+            populateJumpSelect();
+            loadQuestion(0);
+            
+            // Disable keyboard shortcuts for copying / inspecting
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'a')) {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        function populateJumpSelect() {
+            const select = document.getElementById('jump-select');
+            select.innerHTML = '';
+            for (let i = 0; i < questions.length; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `Question ${i + 1}`;
+                select.appendChild(opt);
+            }
+        }
+
+        function loadQuestion(index) {
+            currentQuestion = index;
+            const qData = questions[index];
+
+            document.getElementById('question-text').innerText = qData.q;
+            document.getElementById('progress-info').innerText = `Q ${index + 1} of ${questions.length}`;
+            document.getElementById('jump-select').value = index;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const ansBox = document.getElementById('answer-box');
+            const ansText = document.getElementById('answer-text');
+
+            if (selectedAnswers[index] !== null) {
+                ansText.innerText = qData.ans;
+                ansBox.style.display = 'block';
+            } else {
+                ansBox.style.display = 'none';
+            }
+
+            qData.options.forEach((optText, optIndex) => {
+                const label = document.createElement('label');
+                label.className = 'option-label';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'quiz-option';
+                radio.value = optIndex;
+                
+                if (selectedAnswers[index] === optIndex) {
+                    radio.checked = true;
+                }
+
+                radio.addEventListener('change', () => selectOption(optIndex));
+
+                const span = document.createElement('span');
+                span.className = 'option-text';
+                span.innerText = optText;
+
+                label.appendChild(radio);
+                label.appendChild(span);
+                optionsContainer.appendChild(label);
+            });
+
+            document.getElementById('prev-btn').disabled = (index === 0);
+            document.getElementById('next-btn').disabled = (index === questions.length - 1);
+        }
+
+        function selectOption(optionIndex) {
+            selectedAnswers[currentQuestion] = optionIndex;
+            const ansBox = document.getElementById('answer-box');
+            const ansText = document.getElementById('answer-text');
+            ansText.innerText = questions[currentQuestion].ans;
+            ansBox.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                loadQuestion(currentQuestion + 1);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                loadQuestion(currentQuestion - 1);
+            }
+        }
+
+        function jumpToQuestion(index) {
+            loadQuestion(parseInt(index, 10));
+        }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
